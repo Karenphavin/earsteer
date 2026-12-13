@@ -1,0 +1,17 @@
+name: Build Earsteer Intel
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch for Intel x86_64
+        run: sed -i '' 's/arm64/x86_64/g' build.sh
+      - name: Build App
+        run: ./build.sh
+      - name: Zip App
+        run: zip -r Earsteer-Intel.zip build/Earsteer.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Earsteer-Intel
+          path: Earsteer-Intel.zip
