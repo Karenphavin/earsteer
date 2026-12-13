@@ -2,7 +2,7 @@ name: Build Earsteer Intel
 on: [workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Patch for Intel x86_64
